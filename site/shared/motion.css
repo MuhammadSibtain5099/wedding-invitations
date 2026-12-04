@@ -154,6 +154,12 @@ body::after {
 .foot__replay .icon { transition: transform .6s var(--ease-out); }
 .foot__replay:hover .icon { transform: rotate(-360deg); }
 
+/* the music button breathes a soft ring while the music plays */
+.sound.is-playing::after {
+  content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .7);
+  animation: ripple 2.4s ease-out infinite; pointer-events: none;
+}
+
 /* ---------- sections animate in as you scroll ---------- */
 .reveal > * { opacity: 0; }
 .reveal.is-in > * { opacity: 1; animation: rise .85s var(--ease-out) calc(var(--i, 0) * 110ms + .15s) both; }

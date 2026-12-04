@@ -357,6 +357,8 @@ img { display: block; max-width: 100%; height: auto; }
   border: 0; background: none; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 4px;
 }
 .foot__replay .icon { width: 18px; height: 18px; }
+.foot__credit { max-width: 34ch; margin-top: 4px; font-size: .82rem; line-height: 1.4; opacity: .75; }
+.foot__credit a { color: inherit; text-underline-offset: 3px; }
 
 /* toast + music */
 .toast {

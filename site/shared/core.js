@@ -472,7 +472,12 @@
   function footer() {
     return h('footer', { class: 'foot' },
       h('p', {}, `${shortNames} · ${dayNum} ${dp.month} ${dp.year}`),
-      C.intro && C.intro.type ? h('button', { class: 'foot__replay', type: 'button', onclick: replay }, icon('replay'), 'Watch the opening again') : null);
+      C.intro && C.intro.type ? h('button', { class: 'foot__replay', type: 'button', onclick: replay }, icon('replay'), 'Watch the opening again') : null,
+      C.music && C.music.src && C.music.credit
+        ? h('p', { class: 'foot__credit' }, C.music.credit.url
+          ? h('a', { href: C.music.credit.url, target: '_blank', rel: 'noopener' }, C.music.credit.text)
+          : C.music.credit.text)
+        : null);
   }
 
   /* ---------- share, toast, music ---------- */
@@ -491,26 +496,44 @@
     catch (e) { window.prompt('Copy this link to share the invitation:', cleanUrl); }
   }
 
-  let audio = null, soundBtn = null, musicWanted = true;
+  let audio = null, soundBtn = null, musicWanted = true, fadeTimer = 0;
+  const musicVolume = C.music && C.music.volume != null ? C.music.volume : 0.5;
   function setSound(on) {
     if (!soundBtn) return;
     soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
     soundBtn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
+    soundBtn.classList.toggle('is-playing', on);
     soundBtn.innerHTML = on ? ICON.musicOn : ICON.musicOff;
+  }
+  // fade the music in over a few seconds rather than starting it at full volume
+  function fadeIn() {
+    clearInterval(fadeTimer);
+    audio.volume = 0;
+    const step = musicVolume / 40;
+    fadeTimer = setInterval(() => {
+      audio.volume = Math.min(musicVolume, audio.volume + step);
+      if (audio.volume >= musicVolume) clearInterval(fadeTimer);
+    }, 75);
   }
   function startMusic() {
     if (!audio || !musicWanted || !audio.paused) return;
-    audio.play().then(() => setSound(true)).catch(() => setSound(false));
+    audio.volume = 0;
+    audio.play().then(() => { setSound(true); fadeIn(); }).catch(() => setSound(false));
   }
   if (C.music && C.music.src) {
     audio = new Audio(C.music.src);
     audio.loop = true;
-    audio.volume = C.music.volume != null ? C.music.volume : 0.5;
     audio.preload = 'none';
     soundBtn = h('button', { class: 'sound', type: 'button' });
     setSound(false);
     soundBtn.addEventListener('click', () => {
-      if (audio.paused) { musicWanted = true; startMusic(); } else { musicWanted = false; audio.pause(); setSound(false); }
+      if (audio.paused) { musicWanted = true; startMusic(); } else { musicWanted = false; clearInterval(fadeTimer); audio.pause(); setSound(false); }
+    });
+    // pause while the guest is in another app or tab, carry on when they come back
+    let pausedByHiding = false;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && !audio.paused) { pausedByHiding = true; clearInterval(fadeTimer); audio.pause(); }
+      else if (!document.hidden && pausedByHiding) { pausedByHiding = false; startMusic(); }
     });
   }
 
@@ -893,6 +916,12 @@
     main.setAttribute('inert', '');
     main.setAttribute('aria-hidden', 'true');
     const root = h('div', { class: `intro intro--${type}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': `Open your ${C.event} invitation` });
+    // Start the music on the guest's first tap: iPhones only allow sound to start inside a tap.
+    if (audio) {
+      const kick = () => startMusic();
+      root.addEventListener('pointerup', kick, { once: true });
+      root.addEventListener('click', kick, { once: true });
+    }
     document.body.append(root);
     INTRO[type](root, () => finishIntro(root));
   }

@@ -80,6 +80,14 @@ window.INVITATION = {
     { kind: 'petal', n: 5, colors: [['#fffdf6', '#e2d6b6']] },
   ],
 
-  // Optional music: put an mp3 in this folder and write its name, e.g. 'music.mp3'.
-  music: { src: '' },
+  // Music: a voices-only nasheed, no instruments. It starts softly when the guest lights the lantern.
+  // Its license (Creative Commons BY 3.0) asks for the credit below; it is shown at the foot of the page.
+  music: {
+    src: 'music.mp3',
+    volume: 0.5,
+    credit: {
+      text: 'Nasheed: “Alhamdulillah” by Jawad Syed (SyedsLife), CC BY 3.0',
+      url: 'https://commons.wikimedia.org/wiki/File:Jawad_Syed_-_Alhamdulilah_(Vocal_Only_Nasheed).flac',
+    },
+  },
 };
