@@ -1,9 +1,11 @@
-# Netlify settings. There is no build step: the site is this folder as it is.
+# Netlify settings. There is no build step: the website is the "site" folder as it is.
+# Files outside it (this file, the README) are not published.
 [build]
-  publish = "."
+  publish = "site"
 
 # Ask search engines not to list any page (only people with the link should find the invitations).
 [[headers]]
   for = "/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "strict-origin-when-cross-origin"

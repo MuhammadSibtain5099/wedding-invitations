@@ -62,7 +62,7 @@
 </head>
 <body>
   <main>
-    <a class="back" href="../">← All invitations</a>
+    <a class="back" href="../">← Family page</a>
     <h1>Make guest links</h1>
     <p class="sub">Each family gets its own link. Their invitation opens with “Dear [their name]”, and their name is filled in when they RSVP.</p>
 
@@ -75,7 +75,7 @@
       <div class="field">
         <label for="base">Website address</label>
         <p class="hint">The address you got when you published the site, ending with a slash.</p>
-        <input id="base" type="url" placeholder="https://your-site.vercel.app/" autocomplete="off" spellcheck="false">
+        <input id="base" type="url" placeholder="https://your-site.netlify.app/" autocomplete="off" spellcheck="false">
       </div>
       <p class="warn" id="warn">Publish the website first, then put its address above. Links made from your computer’s files will not open on guests’ phones.</p>
     </section>
@@ -109,10 +109,10 @@
   (function () {
     'use strict';
     var EVENTS = [
-      { slug: 'khuzaima-nikah', event: 'Nikah', couple: 'Syed Khuzaima Saeed with Syeda Tayyaba', date: 'Wednesday, 6 January 2027, after Isha' },
-      { slug: 'khuzaima-barat', event: 'Barat', couple: 'Syed Khuzaima Saeed with Syeda Tayyaba', date: 'Friday, 8 January 2027' },
-      { slug: 'khuzaima-valima', event: 'Walima', couple: 'Syed Khuzaima Saeed with Syeda Tayyaba', date: 'Saturday, 9 January 2027' },
-      { slug: 'qanita-nikkah', event: 'Nikkah', couple: 'Syeda Qanita Saeed with Syed Hassan Ali', date: 'Saturday, 9 January 2027' }
+      { slug: 'khuzaima-nikah-6aiwkpfozn', event: 'Nikah', couple: 'Syed Khuzaima Saeed with Syeda Tayyaba', date: 'Wednesday, 6 January 2027, after Isha' },
+      { slug: 'khuzaima-barat-dsj3ac5lsd', event: 'Barat', couple: 'Syed Khuzaima Saeed with Syeda Tayyaba', date: 'Friday, 8 January 2027' },
+      { slug: 'khuzaima-valima-dq63atbjc2', event: 'Walima', couple: 'Syed Khuzaima Saeed with Syeda Tayyaba', date: 'Saturday, 9 January 2027' },
+      { slug: 'qanita-nikkah-mqjy5m4pyo', event: 'Nikkah', couple: 'Syeda Qanita Saeed with Syed Hassan Ali', date: 'Saturday, 9 January 2027' }
     ];
     var DEFAULT_MSG = 'Assalam o Alaikum {name},\n\nMr. & Mrs. Syed Saeed Akhtar warmly invite you to the {event} of {couple} on {date}.\n\nPlease open your invitation here:\n{link}';
     var $ = function (id) { return document.getElementById(id); };
@@ -123,6 +123,7 @@
 
     var eventsBox = $('events');
     var current = store.get('event', EVENTS[2].slug);
+    if (!EVENTS.some(function (e) { return e.slug === current; })) current = EVENTS[2].slug;
     EVENTS.forEach(function (ev) {
       var label = document.createElement('label');
       var input = document.createElement('input');
@@ -136,7 +137,7 @@
     });
 
     var base = $('base');
-    var here = location.protocol.indexOf('http') === 0 ? location.origin + location.pathname.replace(/links\/(index\.html)?$/, '') : '';
+    var here = location.protocol.indexOf('http') === 0 ? location.origin + '/' : '';
     base.value = store.get('base', here);
     $('names').value = store.get('names', '');
     $('msg').value = store.get('msg', DEFAULT_MSG);
@@ -155,6 +156,8 @@
     }
     function siteBase() {
       var b = base.value.trim();
+      // keep only the site's address, even if a longer page address was pasted
+      try { if (/^https?:\/\//.test(b)) return new URL(b).origin + '/'; } catch (e) {}
       if (b && !/\/$/.test(b)) b += '/';
       return b;
     }
