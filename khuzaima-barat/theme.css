@@ -1,0 +1,87 @@
+/* Barat · maroon velvet with embossed silver, as on the printed card */
+.theme-barat {
+  --page-bg:
+    radial-gradient(90% 45% at 50% 0%, rgba(178, 38, 64, .45), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .24) 0, rgba(255, 255, 255, .035) 28px, rgba(0, 0, 0, .24) 60px),
+    linear-gradient(180deg, #57091a 0%, #3a0510 55%, #22030a 100%);
+  --paper: radial-gradient(130% 90% at 50% 16%, #84182c 0%, #6a1022 45%, #520a19 100%);
+  --card-ink: #f4eff0;
+  --ink-soft: #e6d8da;
+  --accent: #ffffff;
+  --metal: #dcdee5;
+  --metal-ink: #eceef2;
+  --caps-ink: #ebe6e8;
+  --hosts-ink: #fbf8f8;
+  --monogram-ink: #ffffff;
+  --date-ink: #fbf8f8;
+
+  --font-names: 'Cormorant Garamond', Georgia, serif;
+  --names-weight: 700;
+  --names-size: clamp(2rem, 8.8vw, 2.55rem);
+  --font-with: var(--font-caps);
+  --with-style: normal;
+  --with-size: .78rem;
+  --with-spacing: .24em;
+  --with-case: uppercase;
+  --with-ink: #ebe6e8;
+
+  --btn-bg: linear-gradient(180deg, #ffffff 0%, #e6e7ec 55%, #c4c6ce 100%);
+  --btn-ink: #5c0b1b;
+  --btn-icon: #7a1024;
+  --btn-border: rgba(255, 255, 255, .7);
+  --btn-shadow: 0 8px 20px rgba(0, 0, 0, .45), inset 0 -2px 0 rgba(0, 0, 0, .12);
+
+  --panel-bg: radial-gradient(120% 80% at 50% 0%, #74132a, #580b1c 70%);
+  --panel-ink: #f4eff0;
+  --panel-title: #ffffff;
+  --panel-border: rgba(220, 222, 229, .85);
+  --cell-bg: rgba(0, 0, 0, .16);
+  --field-bg: rgba(0, 0, 0, .2);
+  --field-ink: #ffffff;
+  --choice-on-bg: #eceef2;
+  --choice-on-ink: #5c0b1b;
+  --focus: #ffffff;
+  --foot-ink: #dcc3c8;
+  --error: #ffd3da;
+
+  --corner-size: clamp(84px, 27vw, 132px);
+
+  --intro-bg: radial-gradient(80% 60% at 50% 40%, rgba(110, 16, 36, .9), rgba(40, 3, 11, .96));
+  --intro-ink: #f6f1f2;
+  --intro-metal: #e4e6ec;
+}
+
+.theme-barat .card {
+  padding-top: 52px;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, .55), inset 0 0 60px rgba(0, 0, 0, .25);
+}
+.theme-barat .card__frame { inset: 14px; border-width: 2px; }
+
+/* embossed silver: a dark shadow under, a light edge above */
+.theme-barat .corner,
+.theme-barat .divider,
+.theme-barat .monogram,
+.theme-barat .date--pill,
+.theme-barat .card__frame {
+  filter: drop-shadow(0 1.5px 0 rgba(36, 0, 8, .8)) drop-shadow(0 -.5px 0 rgba(255, 255, 255, .3));
+}
+.theme-barat .hosts__name,
+.theme-barat .names__one,
+.theme-barat .names__two,
+.theme-barat .venue--pin,
+.theme-barat .event-title,
+.theme-barat .monogram__letters {
+  text-shadow: 0 2px 0 rgba(36, 0, 8, .75), 0 -1px 0 rgba(255, 255, 255, .22);
+}
+.theme-barat .event-title { font-size: clamp(4.8rem, 25vw, 6.6rem); margin: -4px 0 -6px; }
+/* the title shimmers, so its emboss is a filter (a text-shadow would show through the shine) */
+.theme-barat .event-title {
+  color: #dfe1e8; --glint: #ffffff; text-shadow: none;
+  filter: drop-shadow(0 2px 0 rgba(36, 0, 8, .75)) drop-shadow(0 -1px 0 rgba(255, 255, 255, .22));
+}
+.theme-barat .hosts__name { font-size: clamp(1.2rem, 5.3vw, 1.7rem); white-space: nowrap; }
+.theme-barat .names__with::before,
+.theme-barat .names__with::after { display: none; }
+.theme-barat .monogram--card { width: 124px; font-size: 18px; margin-top: -8px; }
+.theme-barat .venue--pin .icon { color: #ffffff; }
+.theme-barat .closing__family { font-family: var(--font-body); font-weight: 700; font-size: 1.5rem; }

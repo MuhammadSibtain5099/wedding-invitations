@@ -1,0 +1,9 @@
+# system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# local folders made by the publishing tools
+.netlify/
+.vercel/
+node_modules/

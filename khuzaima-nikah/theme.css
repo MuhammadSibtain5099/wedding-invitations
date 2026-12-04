@@ -1,0 +1,99 @@
+/* Nikah · sage silk, an ivory arch, gold lanterns and white roses, as on the printed card */
+.theme-nikah {
+  --page-bg:
+    radial-gradient(70% 40% at 12% 8%, rgba(255, 255, 236, .24), transparent 70%),
+    radial-gradient(60% 45% at 92% 62%, rgba(255, 255, 236, .16), transparent 70%),
+    linear-gradient(135deg, #8b986b 0%, #6a7748 26%, #94a276 45%, #5d6a3f 68%, #7e8b5c 100%);
+  --paper: linear-gradient(180deg, #fffaf0 0%, #fbf4e3 100%);
+  --card-ink: #2c3720;
+  --ink-soft: #46512f;
+  --accent: #25331a;
+  --metal: #c6a14b;
+  --metal-ink: #8c6a1e;
+  --caps-ink: #8f6d20;
+  --hosts-ink: #25331a;
+  --monogram-ink: #25331a;
+
+  --font-names: 'Pinyon Script', cursive;
+  --font-script: 'Pinyon Script', cursive;
+  --names-size: clamp(1.85rem, 8.4vw, 2.7rem);
+  --with-ink: #8f6d20;
+
+  --btn-bg: linear-gradient(180deg, #f8e5a8 0%, #e3bf65 50%, #c89b3b 100%);
+  --btn-ink: #2a2a14;
+  --btn-border: rgba(140, 106, 30, .5);
+
+  --panel-bg: linear-gradient(180deg, #fffaf0, #fbf4e3);
+  --panel-ink: #2c3720;
+  --panel-title: #25331a;
+  --panel-border: #c6a14b;
+  --field-bg: #fffdf7;
+  --choice-on-bg: #3c4c29;
+  --choice-on-ink: #fff8e6;
+  --focus: #3c4c29;
+  --foot-ink: #f7f2df;
+
+  --rose-a1: #fffdf6; --rose-a2: #f1ead6; --rose-a3: #cdbf9a;
+  --rose-b1: #fbf4e2; --rose-b2: #ece0c2; --rose-b3: #c9b58a;
+  --leaf: #5e7944; --leaf-dark: #43592f;
+
+  --intro-bg: radial-gradient(75% 55% at 50% 32%, #2c3b25 0%, #172012 60%, #0b1009 100%);
+  --intro-ink: #f3ead0;
+  --intro-metal: #d9b866;
+  --intro-title: #f7e7b5;
+  --intro-focus: #f7e7b5;
+  --wash: #fbf5e6;
+}
+
+/* the card is an arch, like a mihrab */
+.theme-nikah .card-wrap { margin-top: 18px; filter: drop-shadow(0 18px 34px rgba(30, 40, 18, .4)); }
+.theme-nikah .card {
+  padding: 96px clamp(34px, 9vw, 54px) 56px;
+  box-shadow: none;
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V96C0 64 118 54 166 27Q190 13 200 0q10 13 34 27c48 27 166 37 166 69v24z'/%3E%3C/svg%3E") top / 100% 120px no-repeat,
+    linear-gradient(#000 0 0) 0 119px / 100% calc(100% - 119px) no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V96C0 64 118 54 166 27Q190 13 200 0q10 13 34 27c48 27 166 37 166 69v24z'/%3E%3C/svg%3E") top / 100% 120px no-repeat,
+    linear-gradient(#000 0 0) 0 119px / 100% calc(100% - 119px) no-repeat;
+}
+.theme-nikah .card__crown { position: absolute; top: 12px; left: 12px; right: 12px; height: 120px; z-index: 1; color: var(--metal); }
+.theme-nikah .card__crown svg { display: block; width: 100%; height: 100%; }
+.theme-nikah .card__frame { top: 131px; border-top: 0; }
+.theme-nikah .card__frame::after { top: -1px; border-top: 0; }
+/* gold jali (lattice) running down both sides */
+.theme-nikah .card::before,
+.theme-nikah .card::after {
+  content: ''; position: absolute; top: 140px; bottom: 26px; width: 10px; z-index: 1; opacity: .7;
+  background:
+    radial-gradient(circle, transparent 2.4px, var(--metal) 2.8px 3.6px, transparent 4px) 50% 0 / 10px 10px repeat-y;
+}
+.theme-nikah .card::before { left: 22px; }
+.theme-nikah .card::after { right: 22px; }
+
+.theme-nikah .bismillah { font-size: 1.55rem; }
+.theme-nikah .arabic { font-size: clamp(1rem, 4.5vw, 1.28rem); color: #25331a; }
+.theme-nikah .hosts__name { font-family: var(--font-names); font-weight: 400; font-size: clamp(2.1rem, 9.4vw, 2.7rem); line-height: 1.25; }
+.theme-nikah .caps { max-width: 26ch; font-weight: 700; }
+.theme-nikah .names__with { font-family: var(--font-names); font-style: normal; font-weight: 400; font-size: 1.8rem; }
+.theme-nikah .date--split { margin-top: 8px; color: #25331a; }
+.theme-nikah .venue--labelled { margin-top: 6px; }
+.theme-nikah .btn--maps { font-family: var(--font-caps); font-size: clamp(.66rem, 3vw, .8rem); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; padding: 12px 20px; }
+.theme-nikah .btn--maps .icon { color: #6b4f14; }
+
+/* hanging lanterns, lit */
+.deco--lantern-l, .deco--lantern-r {
+  top: -12px; width: clamp(36px, 10.5vw, 54px);
+  transform-origin: 50% 0; animation: swing 4.2s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 14px rgba(255, 200, 100, .55));
+}
+.deco--lantern-l { left: 5%; }
+.deco--lantern-r { right: 5%; animation-delay: -2s; }
+.deco .lantern__light { opacity: 1; animation: flicker 2.6s ease-in-out infinite; }
+.deco .lantern__flame { opacity: 1; transform: none; }
+
+/* white roses at the foot of the arch */
+.deco--roses-bl, .deco--roses-br { bottom: -22px; width: clamp(104px, 31vw, 156px); }
+.deco--roses-bl { left: -12px; transform: scaleY(-1); }
+.deco--roses-br { right: -12px; transform: scale(-1, -1); }
+.theme-nikah .card-wrap + .panel { margin-top: 10px; }

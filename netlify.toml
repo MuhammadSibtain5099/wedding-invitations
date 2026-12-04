@@ -1,0 +1,9 @@
+# Netlify settings. There is no build step: the site is this folder as it is.
+[build]
+  publish = "."
+
+# Ask search engines not to list any page (only people with the link should find the invitations).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

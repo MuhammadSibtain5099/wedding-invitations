@@ -1,0 +1,60 @@
+/* Walima · ivory card, gold border, pink and cream roses, maroon lettering, as on the printed card */
+.theme-valima {
+  --page-bg:
+    radial-gradient(85% 45% at 50% 0%, rgba(222, 176, 96, .22), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .22) 0, rgba(255, 255, 255, .03) 30px, rgba(0, 0, 0, .22) 64px),
+    linear-gradient(180deg, #5c0e1c 0%, #3b0611 60%, #250309 100%);
+  --paper: linear-gradient(180deg, #fffcf6 0%, #fbf5e8 100%);
+  --card-ink: #3a2a20;
+  --ink-soft: #57432f;
+  --accent: #8e1b35;
+  --metal: #c9a24f;
+  --metal-ink: #8f6b24;
+  --caps-ink: #97732a;
+  --hosts-ink: #33241b;
+  --monogram-ink: #8e1b35;
+
+  --font-names: 'Great Vibes', cursive;
+  --names-size: clamp(1.95rem, 8.7vw, 3rem);
+  --with-ink: #a07a2c;
+  --corner-size: clamp(92px, 28vw, 138px);
+
+  --btn-bg: linear-gradient(180deg, #f9e6ab 0%, #e2bb60 55%, #c6963a 100%);
+  --btn-ink: #3a2a14;
+  --btn-icon: #8e1b35;
+  --btn-border: rgba(143, 107, 36, .5);
+
+  --panel-bg: linear-gradient(180deg, #fffcf6, #fbf5e8);
+  --panel-ink: #3a2a20;
+  --panel-title: #8e1b35;
+  --panel-border: #c9a24f;
+  --field-bg: #fffdf8;
+  --choice-on-bg: #8e1b35;
+  --choice-on-ink: #ffffff;
+  --focus: #8e1b35;
+  --foot-ink: #ecd9b9;
+
+  --rose-a1: #f4bcc2; --rose-a2: #e797a2; --rose-a3: #c4606f;
+  --rose-b1: #fcf2de; --rose-b2: #f0deb9; --rose-b3: #cbad74;
+  --leaf: #7c995b; --leaf-dark: #587341;
+
+  --intro-bg:
+    radial-gradient(85% 45% at 50% 0%, rgba(222, 176, 96, .2), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .22) 0, rgba(255, 255, 255, .03) 30px, rgba(0, 0, 0, .22) 64px),
+    linear-gradient(180deg, #5c0e1c 0%, #3b0611 60%, #250309 100%);
+  --intro-ink: #fbefe0;
+  --intro-metal: #e4c47d;
+  --env-front: #fbf5e7;
+  --env-flap: #fdf9f0;
+  --env-inside: #ecdfc3;
+  --env-letter: #fffdf8;
+}
+
+.theme-valima .card { padding: 74px clamp(26px, 7vw, 52px) 92px; }
+.theme-valima .card__frame { border-width: 2px; border-color: #d1ad5c; }
+.theme-valima .bismillah { font-size: 1.45rem; }
+.theme-valima .verse { font-size: .98rem; }
+.theme-valima .hosts__name { font-size: clamp(1.35rem, 6vw, 1.65rem); white-space: nowrap; }
+.theme-valima .phrase { max-width: 32ch; }
+.theme-valima .names__one, .theme-valima .names__two { text-shadow: 0 1px 0 rgba(255, 255, 255, .8); }
+.theme-valima .intro__eyebrow { color: var(--intro-metal); }

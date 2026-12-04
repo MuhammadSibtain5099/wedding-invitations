@@ -1,0 +1,72 @@
+/* Qanita's Nikkah · ivory card, gold lattice crown, cream and sage roses, emerald lettering */
+.theme-qanita {
+  --page-bg:
+    radial-gradient(85% 45% at 50% 0%, rgba(214, 180, 100, .18), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .22) 0, rgba(255, 255, 255, .03) 30px, rgba(0, 0, 0, .22) 64px),
+    linear-gradient(180deg, #0f4331 0%, #0a2e21 60%, #051a12 100%);
+  --paper: #fffbf3;
+  --card-ink: #2c2a20;
+  --ink-soft: #4d4a38;
+  --accent: #0f5a3e;
+  --metal: #c9a24f;
+  --metal-ink: #8b6a22;
+  --caps-ink: #97742a;
+  --hosts-ink: #24221a;
+  --monogram-ink: #0f5a3e;
+
+  --font-names: 'Great Vibes', cursive;
+  --names-size: clamp(1.95rem, 8.7vw, 3rem);
+  --with-ink: #a07a2c;
+  --corner-size: clamp(88px, 26vw, 132px);
+
+  --btn-bg: linear-gradient(180deg, #187552 0%, #0e573c 60%, #0a4630 100%);
+  --btn-ink: #f6dc92;
+  --btn-icon: #f2c75c;
+  --btn-border: #c9a24f;
+  --btn-shadow: 0 8px 18px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .18);
+
+  --panel-bg: #fffbf3;
+  --panel-ink: #2c2a20;
+  --panel-title: #0f5a3e;
+  --panel-border: #c9a24f;
+  --field-bg: #ffffff;
+  --choice-on-bg: #0f5a3e;
+  --choice-on-ink: #fff6dc;
+  --focus: #0f5a3e;
+  --foot-ink: #d9e6d8;
+
+  --rose-a1: #fcf4e0; --rose-a2: #f1e2bd; --rose-a3: #cdb07a;
+  --rose-b1: #d7e2c6; --rose-b2: #bacba3; --rose-b3: #8ea377;
+  --leaf: #6c8c57; --leaf-dark: #4e6b3d;
+
+  --intro-bg:
+    radial-gradient(80% 50% at 50% 35%, rgba(214, 180, 100, .14), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .22) 0, rgba(255, 255, 255, .03) 30px, rgba(0, 0, 0, .22) 64px),
+    linear-gradient(180deg, #0f4331 0%, #0a2e21 60%, #051a12 100%);
+  --intro-ink: #f3ecd6;
+  --intro-metal: #e6c879;
+  --crest-bg: #0c3a29;
+}
+
+.theme-qanita .card { padding: 40px clamp(26px, 7vw, 52px) 92px; }
+.theme-qanita .card__frame { border-width: 2px; border-color: #d1ad5c; }
+
+/* the cusped arch at the top, with a gold lattice in its corners */
+.theme-qanita .card__crown {
+  position: absolute; top: 18px; left: 18px; right: 18px; height: 104px; z-index: 0; color: var(--metal);
+  background:
+    radial-gradient(circle, transparent 3.3px, rgba(201, 162, 79, .75) 3.8px 4.6px, transparent 5.1px) 0 0 / 13px 13px,
+    radial-gradient(circle, transparent 3.3px, rgba(201, 162, 79, .75) 3.8px 4.6px, transparent 5.1px) 6.5px 6.5px / 13px 13px;
+}
+.theme-qanita .card__crown svg { display: block; width: 100%; height: 100%; }
+.theme-qanita .cusp-fill { fill: #fffbf3; }
+
+.theme-qanita .monogram--card {
+  width: 104px; font-size: 15px; margin-bottom: 0;
+  background: radial-gradient(circle, #fffbf3 0 63%, transparent 64%);
+}
+.theme-qanita .bismillah { font-size: 1.45rem; margin-top: 6px; }
+.theme-qanita .hosts__name { font-size: clamp(1.35rem, 6vw, 1.65rem); white-space: nowrap; }
+.theme-qanita .phrase { max-width: 32ch; }
+.theme-qanita .lead { max-width: 30ch; }
+.theme-qanita .btn--maps { border-width: 1.5px; }

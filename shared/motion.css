@@ -1,0 +1,245 @@
+/* =====================================================================
+   Motion for all four invitations.
+   The card draws and writes itself in after the opening, then gold
+   shimmers, petals and sparkles keep the page alive. Sections animate
+   in as the guest scrolls. Phones set to "reduce motion" get a still
+   version (see the rule at the end of core.css).
+   ===================================================================== */
+
+@property --sweep { syntax: '<angle>'; inherits: false; initial-value: 360deg; }
+
+:root {
+  --ease-out: cubic-bezier(.2, .75, .2, 1);
+  --ease-back: cubic-bezier(.3, 1.45, .5, 1);
+}
+
+/* ---------- keyframes ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes grow { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { opacity: 0; transform: scale(.7); } 70% { opacity: 1; transform: scale(1.04); } 100% { opacity: 1; transform: none; } }
+@keyframes tap { from { transform: scale(.94); } to { transform: none; } }
+@keyframes track { from { opacity: 0; letter-spacing: .42em; filter: blur(3px); } to { opacity: 1; filter: blur(0); } }
+@keyframes writeLtr { from { clip-path: inset(-40% 100% -40% -15%); } to { clip-path: inset(-40% -15% -40% -15%); } }
+@keyframes writeRtl { from { clip-path: inset(-40% -15% -40% 100%); } to { clip-path: inset(-40% -15% -40% -15%); } }
+@keyframes shimmer { 0% { background-position: 100% 0; } 55%, 100% { background-position: 0% 0; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes sweep { from { --sweep: 0deg; } to { --sweep: 360deg; } }
+@keyframes bloom { from { opacity: 0; transform: scale(.25) rotate(-30deg); } to { opacity: 1; transform: none; } }
+@keyframes breeze { from { transform: rotate(-1.8deg); } to { transform: rotate(1.8deg); } }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes ringIn { from { opacity: 0; transform: rotate(-160deg) scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes dropIn { 0% { opacity: 0; transform: translateY(-120%); } 60% { opacity: 1; transform: translateY(6%); } 100% { opacity: 1; transform: none; } }
+@keyframes hop { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-5px); } 88% { transform: translateY(0); } 94% { transform: translateY(-2px); } }
+@keyframes sheen { 0%, 60% { transform: translateX(-130%) skewX(-18deg); } 90%, 100% { transform: translateX(250%) skewX(-18deg); } }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(-.6deg); } 50% { transform: translateY(-8px) rotate(.6deg); } }
+@keyframes flipIn { from { opacity: 0; transform: perspective(900px) rotateY(-75deg) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes flip { from { opacity: 0; transform: translateY(-45%) rotateX(80deg); } to { opacity: 1; transform: none; } }
+@keyframes iris { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+@keyframes ping { from { transform: translate(-50%, -50%) scale(.2); opacity: .9; } to { transform: translate(-50%, -50%) scale(2.6); opacity: 0; } }
+@keyframes ripple { from { transform: scale(1); opacity: .75; } to { transform: scale(1.45); opacity: 0; } }
+@keyframes rippleC { from { transform: translate(-50%, -50%) scale(.55); opacity: .8; } to { transform: translate(-50%, -50%) scale(1.25); opacity: 0; } }
+@keyframes drift { from { transform: translateX(-22%); } to { transform: translateX(22%); } }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-.7deg); } 50% { transform: translateY(-10px) rotate(.7deg); } }
+@keyframes cardIn { from { opacity: 0; transform: translateY(34px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes hintGlow { 0%, 100% { opacity: 0; } 50% { opacity: .3; } }
+@keyframes glint { 0%, 55% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
+@keyframes callout {
+  0%, 100% { box-shadow: var(--btn-shadow), 0 0 0 0 rgba(255, 214, 120, .6); }
+  60% { box-shadow: var(--btn-shadow), 0 0 0 12px rgba(255, 214, 120, 0); }
+}
+@keyframes shoot {
+  0% { opacity: 0; transform: translate(0, 0) rotate(-28deg) scaleX(.3); }
+  3% { opacity: 1; }
+  10% { opacity: 0; transform: translate(-240px, 128px) rotate(-28deg) scaleX(1); }
+  100% { opacity: 0; transform: translate(-240px, 128px) rotate(-28deg) scaleX(1); }
+}
+@keyframes wipeHint {
+  0% { opacity: 0; transform: translate(0, -18px); }
+  12% { opacity: 1; }
+  40% { transform: translate(var(--wx), -30px); }
+  70% { transform: translate(0, 18px); opacity: 1; }
+  92% { opacity: 0; transform: translate(var(--wx), 26px); }
+  100% { opacity: 0; transform: translate(var(--wx), 26px); }
+}
+
+/* ---------- living background ---------- */
+body::after {
+  content: ''; position: fixed; inset: -10% -50%; z-index: -1; pointer-events: none;
+  background: radial-gradient(26% 34% at 50% 28%, var(--drift-light, rgba(255, 225, 160, .14)), transparent 70%);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+.ambient { position: fixed; inset: 0; z-index: 65; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- shimmering gold text ---------- */
+/* each keeps its theme colour; a band of light passes across it now and then */
+.bismillah, .event-title, .venue--caps .venue__name, .intro__title, .intro__bismillah {
+  background-image: linear-gradient(100deg, currentColor 0 41%, var(--glint, #fff3c8) 50%, currentColor 59% 100%);
+  background-size: 300% 100%;
+  background-position: 0% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.intro__title, .intro__bismillah { --glint: #ffffff; }
+
+/* ---------- the card writes itself in ---------- */
+.has-intro:not(.is-open) .card-wrap { opacity: 0; }
+.is-open .card-wrap { animation: cardIn 1.1s var(--ease-out) both; }
+
+/* the frame draws itself around the card, the crown opens from its centre */
+.card__frame {
+  -webkit-mask-image: conic-gradient(#000 var(--sweep), transparent 0);
+  mask-image: conic-gradient(#000 var(--sweep), transparent 0);
+}
+.has-intro:not(.is-open) .card__frame { --sweep: 0deg; }
+.is-open .card__frame { animation: sweep 2.6s ease-in-out .3s both; }
+.has-intro:not(.is-open) .card__crown { clip-path: inset(0 50%); }
+.is-open .card__crown { animation: unveil 1.6s var(--ease-out) .2s both; }
+@keyframes unveil { from { clip-path: inset(0 50%); } to { clip-path: inset(0 0); } }
+
+/* corner ornaments draw in, roses bloom and sway */
+.orn-scroll [pathLength] { stroke-dasharray: 1 1; }
+.has-intro:not(.is-open) .orn-scroll [pathLength] { stroke-dashoffset: 1; }
+.has-intro:not(.is-open) .orn-fill, .has-intro:not(.is-open) .roses, .has-intro:not(.is-open) .deco svg { opacity: 0; }
+.is-open .orn-scroll [pathLength] { animation: draw 2.2s ease-in-out .5s both; }
+.is-open .orn-fill { animation: fadeIn 1s ease 1.9s both; }
+.corner .roses, .deco .roses { transform-origin: 0 0; }
+.is-open .corner .roses, .is-open .deco .roses { animation: bloom 1.6s var(--ease-back) .5s both, breeze 5s ease-in-out 2.2s infinite alternate; }
+.is-open .corner--tr .roses { animation-delay: .7s, 2.6s; }
+.is-open .corner--bl .roses, .is-open .deco--roses-bl .roses { animation-delay: .9s, 3s; }
+.is-open .corner--br .roses, .is-open .deco--roses-br .roses { animation-delay: 1.1s, 3.4s; }
+.is-open .deco--lantern-l svg, .is-open .deco--lantern-r svg { animation: dropIn 1.5s var(--ease-out) .5s both; }
+.is-open .deco--lantern-r svg { animation-delay: .75s; }
+
+/* line by line: --d is each line's start time, set by core.js */
+.is-open .card__body > * { animation: rise .9s var(--ease-out) var(--d, 0s) both; }
+.is-open .card__body > .divider { animation: grow 1s var(--ease-out) var(--d) both; }
+.is-open .card__body > .caps { animation: track 1.4s var(--ease-out) var(--d) both; }
+.is-open .card__body > .monogram,
+.is-open .card__body > .names,
+.is-open .card__body > .greeting { animation: fadeIn .3s ease var(--d) both; }
+.is-open .card__body > .bismillah { animation: writeRtl 1.5s ease-in-out var(--d) both, shimmer 5.5s ease-in-out calc(var(--end) + 1s) infinite; }
+.is-open .card__body > .arabic,
+.is-open .card__body > .urdu { animation: writeRtl 1.6s ease-in-out var(--d) both; }
+.is-open .card__body > .event-title { animation: writeLtr 1.6s ease-in-out var(--d) both, shimmer 5s ease-in-out calc(var(--end) + .4s) infinite; }
+.is-open .card__body > .date { animation: pop 1s var(--ease-back) var(--d) both; }
+.is-open .card__body > .card__cta { animation: pop 1s var(--ease-back) var(--d) both; }
+.is-open .greeting__name { animation: writeLtr 1.3s ease-in-out var(--d) both; }
+.is-open .greeting__seats { animation: rise .8s var(--ease-out) calc(var(--d) + .9s) both; }
+.is-open .names__one { animation: writeLtr 1.25s ease-in-out var(--d) both; }
+.is-open .names__with { animation: grow .9s var(--ease-out) calc(var(--d) + .75s) both; }
+.is-open .names__two { animation: writeLtr 1.25s ease-in-out calc(var(--d) + .9s) both; }
+.is-open .venue--caps .venue__name { animation: shimmer 6s ease-in-out calc(var(--end) + 2s) infinite; }
+
+/* monograms: the wreath spins in, then keeps turning slowly */
+.is-open .monogram--card .monogram__ring { animation: ringIn 1.5s var(--ease-out) var(--d) both, spin 50s linear calc(var(--d) + 1.5s) infinite; }
+.is-open .monogram--card .monogram__letters { animation: pop 1s var(--ease-back) calc(var(--d) + .55s) both; }
+.monogram--intro .monogram__ring, .monogram--crest .monogram__ring { animation: spin 40s linear infinite; }
+.monogram--seal .monogram__ring { animation: spin 26s linear infinite; }
+
+/* little live details */
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn::after {
+  content: ''; position: absolute; top: -10%; bottom: -10%; left: 0; z-index: 1; width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .6), transparent);
+  transform: translateX(-130%) skewX(-18deg);
+  animation: sheen 5s ease-in-out 3.5s infinite;
+  pointer-events: none;
+}
+.btn--quiet::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .28), transparent); }
+.btn--maps .icon, .venue--pin .icon { animation: hop 2.8s ease-in-out 4s infinite; }
+.rsvp .btn { animation: callout 2.6s ease-out 1s infinite; }
+.choice input:checked + span { animation: tap .35s var(--ease-back); }
+.foot__replay .icon { transition: transform .6s var(--ease-out); }
+.foot__replay:hover .icon { transform: rotate(-360deg); }
+
+/* ---------- sections animate in as you scroll ---------- */
+.reveal > * { opacity: 0; }
+.reveal.is-in > * { opacity: 1; animation: rise .85s var(--ease-out) calc(var(--i, 0) * 110ms + .15s) both; }
+.reveal.is-in > .divider--panel { animation: grow 1s var(--ease-out) .1s both; }
+.reveal.is-in > .panel__title { animation: track 1.3s var(--ease-out) .2s both; }
+.reveal.is-in > .arabic--closing { animation: writeRtl 1.7s ease-in-out calc(var(--i, 0) * 110ms + .2s) both; }
+.reveal.is-in .closing__family { animation: writeLtr 1.5s ease-in-out calc(var(--i, 0) * 110ms + .5s) both; }
+.reveal.is-in > .map { animation: iris 1.5s var(--ease-out) calc(var(--i, 0) * 110ms + .2s) both; }
+.reveal.is-in > .printed { animation: flipIn 1.3s var(--ease-out) calc(var(--i, 0) * 110ms + .2s) both, float 6s ease-in-out 2s infinite; }
+
+/* countdown: cells pop in, numbers flip as they change */
+.reveal.is-in .countdown__cell { animation: pop .8s var(--ease-back) both; }
+.reveal.is-in .countdown__cell:nth-child(1) { animation-delay: .35s; }
+.reveal.is-in .countdown__cell:nth-child(2) { animation-delay: .47s; }
+.reveal.is-in .countdown__cell:nth-child(3) { animation-delay: .59s; }
+.reveal.is-in .countdown__cell:nth-child(4) { animation-delay: .71s; }
+.countdown__cell { perspective: 400px; }
+.countdown__value { display: inline-block; }
+.countdown__value.flip { animation: flip .5s var(--ease-out); }
+
+/* map: a pulsing ring on the venue */
+.map { position: relative; }
+.map::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 70px; height: 70px; border-radius: 50%;
+  border: 3px solid #ea4335; background: rgba(234, 67, 53, .12);
+  transform: translate(-50%, -50%); animation: ping 2.2s ease-out infinite; pointer-events: none;
+}
+
+/* ---------- opening screens ---------- */
+.intro__bismillah { animation: writeRtl 1.4s ease-in-out .15s both, shimmer 6s ease-in-out 2.2s infinite; }
+.intro__title { animation: writeLtr 1.8s ease-in-out .45s both, shimmer 5s ease-in-out 2.6s infinite; }
+.intro__names { animation: track 1.4s var(--ease-out) 1s both; }
+.intro__eyebrow { animation: track 1.4s var(--ease-out) .2s both; }
+.intro__greeting { animation: rise .9s var(--ease-out) 1.3s both; }
+.intro__hint { animation: rise .9s var(--ease-out) 1.6s both, breathe 2.6s ease-in-out 2.6s infinite; }
+.intro__cta { position: relative; animation: rise .9s var(--ease-out) 1.6s both, breathe 2.6s ease-in-out 2.6s infinite; }
+.intro__cta--quiet { animation: rise .9s var(--ease-out) 2s both; }
+.monogram--intro { animation: pop 1.1s var(--ease-back) .4s both; }
+
+/* Barat: the button sends out ripples */
+.intro--curtain .intro__cta { animation: rise .9s var(--ease-out) 1.6s both, glowpulse 2.6s ease-in-out 2.6s infinite; }
+.intro--curtain .intro__cta::before {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; border: 1.5px solid rgba(255, 255, 255, .7);
+  animation: ripple 2.4s ease-out 2.6s infinite; pointer-events: none;
+}
+
+/* Nikah: shooting stars, and the lantern glows faintly until it is lit */
+.shooting {
+  position: absolute; width: 130px; height: 2px; border-radius: 2px; opacity: 0;
+  background: linear-gradient(90deg, #fff7dc, rgba(255, 247, 220, 0));
+  animation: shoot 7s ease-in 1.5s infinite;
+}
+.shooting--1 { top: 10%; left: 72%; }
+.shooting--2 { top: 24%; left: 30%; animation-duration: 11s; animation-delay: 5s; }
+.intro--lantern:not(.is-lit) .lantern__light { animation: hintGlow 2.6s ease-in-out infinite; }
+.lantern-btn::after {
+  content: ''; position: absolute; left: 50%; top: 62%; width: 150%; aspect-ratio: 1; border-radius: 50%;
+  border: 1.5px solid rgba(240, 210, 140, .6); transform: translate(-50%, -50%) scale(.55);
+  animation: rippleC 2.6s ease-out 2s infinite; pointer-events: none;
+}
+.is-lit .lantern-btn::after { display: none; }
+
+/* Walima: the envelope floats, the seal ripples */
+.env-float { animation: bob 3.6s ease-in-out infinite; }
+.is-opening .env-float { animation-play-state: paused; }
+.env__seal::after {
+  content: ''; position: absolute; inset: -9px; border-radius: 50%; border: 1.5px solid rgba(230, 196, 120, .8);
+  animation: ripple 2.3s ease-out 1.4s infinite; pointer-events: none;
+}
+.is-opening .env__seal::after { display: none; }
+
+/* Qanita: the mirror glints, a finger shows how to wipe */
+.mirror__glass::after {
+  content: ''; position: absolute; inset: -30%; z-index: 3; pointer-events: none;
+  background: linear-gradient(115deg, transparent 44%, rgba(255, 255, 255, .6) 50%, transparent 56%);
+  animation: glint 4.6s ease-in-out 1.2s infinite;
+}
+.is-wiping .mirror__glass::after, .is-clear .mirror__glass::after { display: none; }
+.wipe-hand {
+  --wx: calc(min(72vw, 300px) * .5);
+  position: absolute; left: 24%; top: 50%; z-index: 4; width: 40px; height: 40px; margin: -20px 0 0 -20px;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, #fff 0 20%, rgba(15, 90, 62, .55) 24% 58%, rgba(15, 90, 62, .2) 62%, transparent 72%);
+  background: radial-gradient(circle, #fff 0 20%, color-mix(in srgb, var(--accent) 55%, transparent) 24% 58%, color-mix(in srgb, var(--accent) 20%, transparent) 62%, transparent 72%);
+  box-shadow: 0 0 0 2px var(--metal, #c9a24f), 0 4px 14px rgba(0, 0, 0, .3);
+  animation: wipeHint 3s ease-in-out 1.6s infinite both;
+}
+.is-wiping .wipe-hand, .is-clear .wipe-hand { display: none; }
+.mirror { animation: pop 1.2s var(--ease-back) .3s both; }
