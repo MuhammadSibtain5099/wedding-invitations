@@ -14,7 +14,7 @@ Everything that is published is in the `site` folder. Each invitation is in its 
 
 **Keep the family page's address to the family.** Send guests only the link of their own invitation.
 
-Every invitation has the card's own wording, a countdown, the venue on a map, Add to calendar, the printed card to save, and a share button. The Walima and Qanita's Nikkah also have an RSVP that opens WhatsApp with the reply already written.
+Every invitation has the card's own wording, a countdown, the venue on a map, Add to calendar, the printed card to save, and a share button. Qanita's Nikkah also has an RSVP form that opens WhatsApp with the reply already written. The Walima shows only the R.S.V.P names and numbers printed on the card; its form is turned off with `form: false` in its `config.js`.
 
 ## Look at it on your computer
 

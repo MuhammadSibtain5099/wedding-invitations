@@ -965,7 +965,7 @@
     countdownPanel(),
     venuePanel(),
     calendarPanel(),
-    C.rsvp ? rsvpPanel() : null,
+    C.rsvp && C.rsvp.form !== false ? rsvpPanel() : null,
     closingPanel(),
     printedPanel(),
     footer(),

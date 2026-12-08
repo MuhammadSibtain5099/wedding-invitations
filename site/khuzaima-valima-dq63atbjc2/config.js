@@ -51,8 +51,10 @@ window.INVITATION = {
     { t: 'maps' },
   ],
 
-  // R.S.V.P. as printed on the card. Guests can reply on WhatsApp to either number.
+  // R.S.V.P. as printed on the card. Guests can tap either number on the card to call.
+  // form: false hides the "Kindly RSVP" reply form. Change it to true to show the form again.
   rsvp: {
+    form: false,
     names: [
       ['Syed Farrukh Alam Zaidi', 'Syed Farhan Alam Zaidi'],
       ['Muhammad Sibtain Abbas', 'Syed Ashbal Saeed'],
